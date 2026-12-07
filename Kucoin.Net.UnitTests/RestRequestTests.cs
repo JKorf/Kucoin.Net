@@ -324,6 +324,12 @@ namespace Kucoin.Net.UnitTests
             await tester.ValidateAsync(client => client.UnifiedApi.Account.GetLeverageAsync(ProductType.Futures, MarginMode.CrossMode), "GetLeverage", nestedJsonProperty: "data");
             await tester.ValidateAsync(client => client.UnifiedApi.Account.GetFundingFeeHistoryAsync(), "GetFundingFeeHistory", nestedJsonProperty: "data.items");
             await tester.ValidateAsync(client => client.UnifiedApi.Account.SetIsolatedMarginAsync(MarginDirection.Deposit, 0.1m, "ETHUSDTM"), "SetIsolatedMargin");
+            await tester.ValidateAsync(client => client.UnifiedApi.Account.GetSmallBalanceCurrenciesAsync(UnifiedAccountType.Funding), "GetSmallBalanceCurrencies");
+            await tester.ValidateAsync(client => client.UnifiedApi.Account.ConvertSmallBalanceAsync(UnifiedAccountType.Funding, ["USDT", "USDC"], "kc2026110915273800000001", "KCS"), "ConvertSmallBalance");
+            await tester.ValidateAsync(client => client.UnifiedApi.Account.GetSmallBalanceOrderDetailAsync(clientOrderId: "kc2026110915273800000001"), "GetSmallBalanceOrderDetail");
+            await tester.ValidateAsync(client => client.UnifiedApi.Account.GetSmallBalanceOrderHistoryAsync(
+                UnifiedAccountType.Spot, DateTimeOffset.FromUnixTimeMilliseconds(1793946497000).UtcDateTime,
+                DateTimeOffset.FromUnixTimeMilliseconds(1794209258000).UtcDateTime, 1, 10), "GetSmallBalanceOrderHistory");
         }
 
         [Test]

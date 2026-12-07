@@ -7,6 +7,7 @@ using Kucoin.Net.Objects.Models;
 using Kucoin.Net.Objects.Models.Unified;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
@@ -522,6 +523,86 @@ namespace Kucoin.Net.Clients.UnifiedApi
             parameters.Add("pageSize", pageSize);
             var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/api/ua/v2/asset/withdrawal/history", KucoinExchange.RateLimiter.ManagementRest, 2, true);
             var result = await _baseClient.SendAsync<KucoinUaWithdrawalHistory>(request, parameters, ct).ConfigureAwait(false);
+            return result;
+        }
+
+        #endregion
+
+        #region Get Small Balance Currencies
+
+        /// <inheritdoc />
+        public async Task<HttpResult<KucoinUaSmallBalanceCurrencies>> GetSmallBalanceCurrenciesAsync(
+            UnifiedAccountType accountType,
+            CancellationToken ct = default)
+        {
+            var parameters = new Parameters(KucoinExchange._parameterSerializationSettings);
+            parameters.Add("accountType", accountType);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/api/ua/v2/asset/small-balance/currencies", KucoinExchange.RateLimiter.ManagementRest, 5, true);
+            var result = await _baseClient.SendAsync<KucoinUaSmallBalanceCurrencies>(request, parameters, ct).ConfigureAwait(false);
+            return result;
+        }
+
+        #endregion
+
+        #region Convert Small Balance
+
+        /// <inheritdoc />
+        public async Task<HttpResult<KucoinUaSmallBalanceOrder>> ConvertSmallBalanceAsync(
+            UnifiedAccountType accountType,
+            IEnumerable<string> assets,
+            string clientOrderId,
+            string? targetAsset = null,
+            CancellationToken ct = default)
+        {
+            var parameters = new Parameters(KucoinExchange._parameterSerializationSettings);
+            parameters.Add("accountType", accountType);
+            parameters.AddArray("currencyList", assets);
+            parameters.Add("clientOrderId", clientOrderId);
+            parameters.Add("targetCurrency", targetAsset);
+            var request = _definitions.GetOrCreate(HttpMethod.Post, _baseClient.BaseAddress, "/api/ua/v2/asset/small-balance/order", KucoinExchange.RateLimiter.ManagementRest, 20, true);
+            var result = await _baseClient.SendAsync<KucoinUaSmallBalanceOrder>(request, parameters, ct).ConfigureAwait(false);
+            return result;
+        }
+
+        #endregion
+
+        #region Get Small Balance Order Detail
+
+        /// <inheritdoc />
+        public async Task<HttpResult<KucoinUaSmallBalanceOrder>> GetSmallBalanceOrderDetailAsync(
+            string? orderId = null,
+            string? clientOrderId = null,
+            CancellationToken ct = default)
+        {
+            var parameters = new Parameters(KucoinExchange._parameterSerializationSettings);
+            parameters.Add("orderId", orderId);
+            parameters.Add("clientOrderId", clientOrderId);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/api/ua/v2/asset/small-balance/order/detail", KucoinExchange.RateLimiter.ManagementRest, 5, true);
+            var result = await _baseClient.SendAsync<KucoinUaSmallBalanceOrder>(request, parameters, ct).ConfigureAwait(false);
+            return result;
+        }
+
+        #endregion
+
+        #region Get Small Balance Order History
+
+        /// <inheritdoc />
+        public async Task<HttpResult<KucoinUaSmallBalanceOrderHistory>> GetSmallBalanceOrderHistoryAsync(
+            UnifiedAccountType accountType,
+            DateTime? startTime = null,
+            DateTime? endTime = null,
+            int? page = null,
+            int? pageSize = null,
+            CancellationToken ct = default)
+        {
+            var parameters = new Parameters(KucoinExchange._parameterSerializationSettings);
+            parameters.Add("accountType", accountType);
+            parameters.Add("startAt", startTime);
+            parameters.Add("endAt", endTime);
+            parameters.Add("currentPage", page);
+            parameters.Add("pageSize", pageSize);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/api/ua/v2/asset/small-balance/order/history", KucoinExchange.RateLimiter.ManagementRest, 5, true);
+            var result = await _baseClient.SendAsync<KucoinUaSmallBalanceOrderHistory>(request, parameters, ct).ConfigureAwait(false);
             return result;
         }
 

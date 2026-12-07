@@ -1,0 +1,32 @@
+POST
+/api/ua/v2/asset/small-balance/order
+true
+BodyParams: {"accountType":"FUNDING","currencyList":["USDT","USDC"],"clientOrderId":"kc2026110915273800000001","targetCurrency":"KCS"}
+{
+  "code": "200000",
+  "data": {
+    "orderId": "6af175ea0b45d900078362f2",
+    "clientOrderId": "kc2026110915273800000001",
+    "accountType": "FUNDING",
+    "targetCurrency": "KCS",
+    "totalTargetAmount": "0",
+    "status": "UNFINISHED",
+    "orderTime": 1794209258000,
+    "items": [
+      {
+        "currency": "USDT",
+        "amount": "0.01225705",
+        "targetAmount": "0.00180542",
+        "feeAmount": "0.00009027",
+        "status": "PROCESSING"
+      },
+      {
+        "currency": "USDC",
+        "amount": "0.00177817",
+        "targetAmount": "0.00026215",
+        "feeAmount": "0.00001310",
+        "status": "PROCESSING"
+      }
+    ]
+  }
+}

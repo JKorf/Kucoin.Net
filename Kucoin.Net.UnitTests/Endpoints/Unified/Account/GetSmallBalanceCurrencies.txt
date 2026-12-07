@@ -1,0 +1,22 @@
+GET
+/api/ua/v2/asset/small-balance/currencies
+true
+UriParams: {"accountType":"FUNDING"}
+{
+  "code": "200000",
+  "data": {
+    "targetCurrency": [
+      "KCS"
+    ],
+    "totalTargetAmount": "0.00162095",
+    "currencies": [
+      {
+        "currency": "USDT",
+        "amount": "0.01166746",
+        "targetAmount": "0.00162095",
+        "feeAmount": "0.00008531",
+        "status": null
+      }
+    ]
+  }
+}

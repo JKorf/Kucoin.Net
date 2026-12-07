@@ -1,0 +1,33 @@
+GET
+/api/ua/v2/asset/small-balance/order/history
+true
+UriParams: {"accountType":"SPOT","startAt":1793946497000,"endAt":1794209258000,"currentPage":1,"pageSize":10}
+{
+  "code": "200000",
+  "data": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "totalNum": 1,
+    "totalPage": 1,
+    "items": [
+      {
+        "orderId": "6af175ea0b45d900078362f2",
+        "clientOrderId": null,
+        "accountType": "SPOT",
+        "targetCurrency": "KCS",
+        "totalTargetAmount": "0.00171515",
+        "status": "FINISHED",
+        "orderTime": 1794209258000,
+        "items": [
+          {
+            "currency": "USDT",
+            "amount": "0.01225705",
+            "targetAmount": "0.00180542",
+            "feeAmount": "0.00009027",
+            "status": "SUCCESS"
+          }
+        ]
+      }
+    ]
+  }
+}

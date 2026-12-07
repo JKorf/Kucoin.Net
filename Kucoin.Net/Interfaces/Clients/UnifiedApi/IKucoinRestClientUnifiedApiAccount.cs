@@ -476,5 +476,81 @@ namespace Kucoin.Net.Interfaces.Clients.SpotApi
             int? page = null,
             int? pageSize = null,
             CancellationToken ct = default);
+
+        /// <summary>
+        /// Get balances eligible for conversion to KCS
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://www.kucoin.com/docs-new/v2/rest/ua/small-balance-currencies" /><br />
+        /// Endpoint:<br />
+        /// GET /api/ua/v2/asset/small-balance/currencies<br />
+        /// </para>
+        /// </summary>
+        /// <param name="accountType">["<c>accountType</c>"] Funding or spot account</param>
+        /// <param name="ct">Cancellation token</param>
+        Task<HttpResult<KucoinUaSmallBalanceCurrencies>> GetSmallBalanceCurrenciesAsync(
+            UnifiedAccountType accountType,
+            CancellationToken ct = default);
+
+        /// <summary>
+        /// Convert small balances to KCS
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://www.kucoin.com/docs-new/v2/rest/ua/small-balance-convert" /><br />
+        /// Endpoint:<br />
+        /// POST /api/ua/v2/asset/small-balance/order<br />
+        /// </para>
+        /// </summary>
+        /// <param name="accountType">["<c>accountType</c>"] Funding or spot account</param>
+        /// <param name="assets">["<c>currencyList</c>"] One to twenty source assets</param>
+        /// <param name="clientOrderId">["<c>clientOrderId</c>"] Client-supplied order ID, up to 24 characters</param>
+        /// <param name="targetAsset">["<c>targetCurrency</c>"] Target asset. Defaults to KCS, the only supported target</param>
+        /// <param name="ct">Cancellation token</param>
+        Task<HttpResult<KucoinUaSmallBalanceOrder>> ConvertSmallBalanceAsync(
+            UnifiedAccountType accountType,
+            IEnumerable<string> assets,
+            string clientOrderId,
+            string? targetAsset = null,
+            CancellationToken ct = default);
+
+        /// <summary>
+        /// Get a conversion order by exchange order ID or client order ID
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://www.kucoin.com/docs-new/v2/rest/ua/small-balance-order-detail" /><br />
+        /// Endpoint:<br />
+        /// GET /api/ua/v2/asset/small-balance/order/detail<br />
+        /// </para>
+        /// </summary>
+        /// <param name="orderId">["<c>orderId</c>"] Exchange order ID. Provide this or a client order ID</param>
+        /// <param name="clientOrderId">["<c>clientOrderId</c>"] Client order ID, up to 24 characters. Takes precedence when both IDs are supplied</param>
+        /// <param name="ct">Cancellation token</param>
+        Task<HttpResult<KucoinUaSmallBalanceOrder>> GetSmallBalanceOrderDetailAsync(
+            string? orderId = null,
+            string? clientOrderId = null,
+            CancellationToken ct = default);
+
+        /// <summary>
+        /// Get the paginated history of small-balance conversion orders
+        /// <para>
+        /// Docs:<br />
+        /// <a href="https://www.kucoin.com/docs-new/v2/rest/ua/small-balance-order-history" /><br />
+        /// Endpoint:<br />
+        /// GET /api/ua/v2/asset/small-balance/order/history<br />
+        /// </para>
+        /// </summary>
+        /// <param name="accountType">["<c>accountType</c>"] Funding or spot account</param>
+        /// <param name="startTime">["<c>startAt</c>"] Filter by start time</param>
+        /// <param name="endTime">["<c>endAt</c>"] Filter by end time</param>
+        /// <param name="page">["<c>currentPage</c>"] Page number, starting at 1. Defaults to 1</param>
+        /// <param name="pageSize">["<c>pageSize</c>"] Number of results per page. Defaults to 10, maximum 50</param>
+        /// <param name="ct">Cancellation token</param>
+        Task<HttpResult<KucoinUaSmallBalanceOrderHistory>> GetSmallBalanceOrderHistoryAsync(
+            UnifiedAccountType accountType,
+            DateTime? startTime = null,
+            DateTime? endTime = null,
+            int? page = null,
+            int? pageSize = null,
+            CancellationToken ct = default);
     }
 }

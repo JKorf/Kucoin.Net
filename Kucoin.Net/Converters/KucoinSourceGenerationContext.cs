@@ -22,6 +22,9 @@ namespace Kucoin.Net.Converters
 
     [JsonSerializable(typeof(KucoinResult<KucoinUaWithdrawalHistory>))]
     [JsonSerializable(typeof(KucoinResult<KucoinUaDepositHistory>))]
+    [JsonSerializable(typeof(KucoinResult<KucoinUaSmallBalanceCurrencies>))]
+    [JsonSerializable(typeof(KucoinResult<KucoinUaSmallBalanceOrder>))]
+    [JsonSerializable(typeof(KucoinResult<KucoinUaSmallBalanceOrderHistory>))]
     [JsonSerializable(typeof(KucoinResult<Dictionary<string, decimal>>))]
     [JsonSerializable(typeof(KucoinResult<KucoinMarginModesResults>))]
     [JsonSerializable(typeof(KucoinResult<KucoinUaFundingFeeHistory>))]
