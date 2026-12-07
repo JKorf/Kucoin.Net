@@ -139,7 +139,6 @@ namespace Kucoin.Net.Objects.Models.Unified
         [JsonPropertyName("preMarketToPerpDate")]
         public DateTime? PreMarketToPerpDate { get; set; }
 
-
         /// <summary>
         /// ["<c>feeCurrency</c>"] Fee asset
         /// </summary>
@@ -180,6 +179,11 @@ namespace Kucoin.Net.Objects.Models.Unified
         /// </summary>
         [JsonPropertyName("indexPriceTickSize")]
         public decimal IndexPriceTickSize { get; set; }
+        /// <summary>
+        /// ["<c>st</c>"] Under special treatment
+        /// </summary>
+        [JsonPropertyName("st")]
+        public bool SpecialTreatment { get; set; }
     }
 
 
