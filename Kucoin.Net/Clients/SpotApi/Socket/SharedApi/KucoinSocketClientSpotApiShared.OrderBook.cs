@@ -17,7 +17,7 @@ namespace Kucoin.Net.Clients.SpotApi
     {
         #region Subscribe Order Book
 
-        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, new[] { 5, 50 })
+        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, new[] { 5, 50 }, false)
         {
             SupportsMultipleSymbols = true,
             MaxSymbolCount = 100

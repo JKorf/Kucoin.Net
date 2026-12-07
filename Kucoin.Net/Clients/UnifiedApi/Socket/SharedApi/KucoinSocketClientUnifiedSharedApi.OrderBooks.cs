@@ -26,7 +26,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
             var result = await _api.SubscribeToOrderBookUpdatesAsync(
                 request.TradingMode == TradingMode.Spot ? ProductType.Spot : ProductType.Futures,
                 symbol,
-                OrderBookDepth.Top5,
+                OrderBookDepth.Incremental10Ms,
                 update => handler(update.ToType(
                     new SharedIncrementalOrderBook(
                         request.Symbol.TradingMode == TradingMode.Spot ? SharedQuantityType.BaseAsset : SharedQuantityType.Contracts,
@@ -45,7 +45,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
 
         #region Subscribe Order Book
 
-        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, [1, 5, 50]);
+        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, [1, 5, 50], false);
         public async Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(SubscribeOrderBookRequest request, Action<DataEvent<SharedOrderBook>> handler, CancellationToken ct)
         {
             var validationError = SubscribeOrderBookOptions.ValidateRequest(request, this);

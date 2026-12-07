@@ -65,7 +65,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
         async Task<IExchangeCallResult<SharedOrderBook>> IGetOrderBook.GetOrderBookAsync(GetOrderBookRequest request, CancellationToken ct)
             => await ((IGetOrderBookRest)this).GetOrderBookAsync(request, ct).ConfigureAwait(false);
 
-        public GetOrderBookOptions GetOrderBookOptions { get; } = new GetOrderBookOptions(_exchangeName, [20, 100], false);
+        public GetOrderBookOptions GetOrderBookOptions { get; } = new GetOrderBookOptions(_exchangeName, 1, 1000, false);
         public async Task<HttpResult<SharedOrderBook>> GetOrderBookAsync(GetOrderBookRequest request, CancellationToken ct)
         {
             var validationError = GetOrderBookOptions.ValidateRequest(request, this);
@@ -76,7 +76,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
             var result = await _api.ExchangeData.GetOrderBookAsync(
                 productType,
                 request.Symbol!.GetSymbol(FormatSymbol),
-                limit: request.Limit ?? 100,
+                limit: request.Limit ?? 1000,
                 ct: ct).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<SharedOrderBook>(result);
