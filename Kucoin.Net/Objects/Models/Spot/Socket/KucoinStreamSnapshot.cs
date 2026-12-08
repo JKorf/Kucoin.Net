@@ -206,7 +206,7 @@ namespace Kucoin.Net.Objects.Models.Spot.Socket
         /// ["<c>changePrice</c>"] Change price
         /// </summary>
         [JsonPropertyName("changePrice")]
-        public decimal ChangePrice { get; set; }
+        public decimal? ChangePrice { get; set; }
         /// <summary>
         /// ["<c>changeRate</c>"] Change percentage
         /// </summary>
