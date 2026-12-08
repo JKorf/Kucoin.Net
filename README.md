@@ -233,6 +233,15 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 9.11.0 - 08 Dec 2026
+    * Updated CryptoExchange.Net to v13.6.0
+    * Added KucoinClientOrderBookFactory and IClientOrderBookFactory DI service
+    * Added small asset conversion endpoints to UnifiedApi.Account
+    * Updated default Shared API order book limits to the max available limit
+    * Removed DisableUnifiedProductionWarning client option
+    * Fixed some Shared API order book limit config
+    * Fixed spot snapshot deserialization when a market change window has no trades
+
 * Version 9.10.0 - 27 Nov 2026
     * Updated CryptoExchange.Net to v13.4.0
     * Fixed UnifiedApi websocket message filtering
