@@ -42,19 +42,19 @@ namespace Kucoin.Net.Clients.UnifiedApi
     /// <inheritdoc cref="IKucoinSocketClientSpotApi" />
     internal partial class KucoinSocketClientUnifiedApi : SocketApiClient<KucoinEnvironment, KucoinUnifiedAuthenticationProvider, KucoinCredentials>, IKucoinSocketClientUnifiedApi
     {
-        private readonly KucoinSocketClientUnifiedSharedApi _sharedApi;
+        private readonly Lazy<KucoinSocketClientUnifiedSharedApi> _sharedApi;
         private readonly KucoinSocketClient _baseClient;
 
         /// <inheritdoc />
         public new KucoinSocketOptions ClientOptions => (KucoinSocketOptions)base.ClientOptions;
 
-        public IKucoinSocketClientUnifiedSharedApi SharedApi => _sharedApi;
+        public IKucoinSocketClientUnifiedSharedApi SharedApi => _sharedApi.Value;
 
         internal KucoinSocketClientUnifiedApi(ILoggerFactory? loggerFactory, KucoinSocketClient baseClient, KucoinSocketOptions options)
             : base(loggerFactory, KucoinExchange.Metadata.Id, options.Environment.UnifiedSocketPrivateAddress, options, options.UnifiedOptions)
         {
             _baseClient = baseClient;
-            _sharedApi = new KucoinSocketClientUnifiedSharedApi(this);
+            _sharedApi = new(() => new KucoinSocketClientUnifiedSharedApi(this));
 
             RateLimiter = KucoinExchange.RateLimiter.UnifiedSocket;
 

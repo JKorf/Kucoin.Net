@@ -24,7 +24,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
     /// <inheritdoc cref="IKucoinRestClientUnifiedApi" />
     internal partial class KucoinRestClientUnifiedApi : RestApiClient<KucoinEnvironment, KucoinUnifiedAuthenticationProvider, KucoinCredentials>, IKucoinRestClientUnifiedApi
     {
-        private readonly KucoinRestClientUnifiedSharedApi _sharedApi;
+        private readonly Lazy<KucoinRestClientUnifiedSharedApi> _sharedApi;
 
         private KucoinRestClient _baseClient;
         protected override ErrorMapping ErrorMapping => KucoinErrors.SpotErrors;
@@ -53,7 +53,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
 
             ParameterPositions[HttpMethod.Delete] = HttpMethodParameterPosition.InUri;
 
-            _sharedApi = new KucoinRestClientUnifiedSharedApi(this);
+            _sharedApi = new(() => new KucoinRestClientUnifiedSharedApi(this));
 
             if (options.Environment.Name == KucoinEnvironment.Australia.Name)
                 StandardRequestHeaders.Add("X-SITE-TYPE", "australia");
@@ -97,6 +97,6 @@ namespace Kucoin.Net.Clients.UnifiedApi
         protected override Task<HttpResult<DateTime>> GetServerTimestampAsync()
             => _baseClient.SpotApi.ExchangeData.GetServerTimeAsync();
 
-        public IKucoinRestClientUnifiedSharedApi SharedApi => _sharedApi;
+        public IKucoinRestClientUnifiedSharedApi SharedApi => _sharedApi.Value;
     }
 }

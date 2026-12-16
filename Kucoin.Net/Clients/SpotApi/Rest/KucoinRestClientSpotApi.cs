@@ -24,7 +24,7 @@ namespace Kucoin.Net.Clients.SpotApi
     /// <inheritdoc cref="IKucoinRestClientSpotApi" />
     internal partial class KucoinRestClientSpotApi : RestApiClient<KucoinEnvironment, KucoinAuthenticationProvider, KucoinCredentials>, IKucoinRestClientSpotApi
     {
-        private readonly KucoinRestClientSpotSharedApi _sharedApi;
+        private readonly Lazy<KucoinRestClientSpotSharedApi> _sharedApi;
 
         protected override ErrorMapping ErrorMapping => KucoinErrors.SpotErrors;
 
@@ -64,7 +64,7 @@ namespace Kucoin.Net.Clients.SpotApi
             Margin = new KucoinRestClientSpotApiMargin(this);
             Earn = new KucoinRestClientSpotApiEarn(this);
 
-            _sharedApi = new KucoinRestClientSpotSharedApi(this);
+            _sharedApi = new(() => new KucoinRestClientSpotSharedApi(this));
 
             ParameterPositions[HttpMethod.Delete] = HttpMethodParameterPosition.InUri;
 
@@ -115,8 +115,8 @@ namespace Kucoin.Net.Clients.SpotApi
         protected override Task<HttpResult<DateTime>> GetServerTimestampAsync()
             => ExchangeData.GetServerTimeAsync();
 
-        public IKucoinRestClientSpotSharedApi SharedApi => _sharedApi;
-        public IKucoinRestClientSpotApiShared SharedClient => _sharedApi;
+        public IKucoinRestClientSpotSharedApi SharedApi => _sharedApi.Value;
+        public IKucoinRestClientSpotApiShared SharedClient => _sharedApi.Value;
 
     }
 }

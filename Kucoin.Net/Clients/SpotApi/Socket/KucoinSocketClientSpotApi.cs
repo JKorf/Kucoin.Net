@@ -38,7 +38,7 @@ namespace Kucoin.Net.Clients.SpotApi
     /// <inheritdoc cref="IKucoinSocketClientSpotApi" />
     internal partial class KucoinSocketClientSpotApi : SocketApiClient<KucoinEnvironment, KucoinAuthenticationProvider, KucoinCredentials>, IKucoinSocketClientSpotApi
     {
-        private readonly KucoinSocketClientSpotSharedApi _sharedApi;
+        private readonly Lazy<KucoinSocketClientSpotSharedApi> _sharedApi;
 
         private readonly KucoinSocketClient _baseClient;
 
@@ -50,7 +50,7 @@ namespace Kucoin.Net.Clients.SpotApi
         {
             _baseClient = baseClient;
 
-            _sharedApi = new KucoinSocketClientSpotSharedApi(this);
+            _sharedApi = new(() => new KucoinSocketClientSpotSharedApi(this));
 
             RateLimiter = KucoinExchange.RateLimiter.Socket;
 
@@ -81,8 +81,8 @@ namespace Kucoin.Net.Clients.SpotApi
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)
             => KucoinExchange.FormatSymbol(baseAsset, quoteAsset, tradingMode, deliverTime);
 
-        public IKucoinSocketClientSpotApiShared SharedClient => _sharedApi;
-        public IKucoinSocketClientSpotSharedApi SharedApi => _sharedApi;
+        public IKucoinSocketClientSpotApiShared SharedClient => _sharedApi.Value;
+        public IKucoinSocketClientSpotSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public Task<WebSocketResult<UpdateSubscription>> SubscribeToTickerUpdatesAsync(string symbol, Action<DataEvent<KucoinStreamTick>> onData, CancellationToken ct = default) => SubscribeToTickerUpdatesAsync(new[] { symbol }, onData, ct);

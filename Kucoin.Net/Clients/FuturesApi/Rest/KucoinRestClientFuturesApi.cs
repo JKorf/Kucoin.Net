@@ -22,7 +22,7 @@ namespace Kucoin.Net.Clients.FuturesApi
     /// <inheritdoc cref="IKucoinRestClientFuturesApi" />
     internal partial class KucoinRestClientFuturesApi : RestApiClient<KucoinEnvironment, KucoinAuthenticationProvider, KucoinCredentials>, IKucoinRestClientFuturesApi
     {
-        private readonly KucoinRestClientFuturesSharedApi _sharedApi;
+        private readonly Lazy<KucoinRestClientFuturesSharedApi> _sharedApi;
 
         private readonly KucoinRestClient _baseClient;
         private readonly KucoinRestOptions _options;
@@ -51,7 +51,7 @@ namespace Kucoin.Net.Clients.FuturesApi
             ExchangeData = new KucoinRestClientFuturesApiExchangeData(this);
             Trading = new KucoinRestClientFuturesApiTrading(this);
 
-            _sharedApi = new KucoinRestClientFuturesSharedApi(this);
+            _sharedApi = new(() => new KucoinRestClientFuturesSharedApi(this));
 
             ParameterPositions[HttpMethod.Delete] = HttpMethodParameterPosition.InUri;
 
@@ -97,7 +97,7 @@ namespace Kucoin.Net.Clients.FuturesApi
         protected override Task<HttpResult<DateTime>> GetServerTimestampAsync()
             => ExchangeData.GetServerTimeAsync();
 
-        public IKucoinRestClientFuturesApiShared SharedClient => _sharedApi;
-        public IKucoinRestClientFuturesSharedApi SharedApi => _sharedApi;
+        public IKucoinRestClientFuturesApiShared SharedClient => _sharedApi.Value;
+        public IKucoinRestClientFuturesSharedApi SharedApi => _sharedApi.Value;
     }
 }

@@ -35,7 +35,7 @@ namespace Kucoin.Net.Clients.FuturesApi
     /// <inheritdoc cref="IKucoinSocketClientFuturesApi" />
     internal partial class KucoinSocketClientFuturesApi : SocketApiClient<KucoinEnvironment, KucoinAuthenticationProvider, KucoinCredentials>, IKucoinSocketClientFuturesApi
     {
-        private readonly KucoinSocketClientFuturesSharedApi _sharedApi;
+        private readonly Lazy<KucoinSocketClientFuturesSharedApi> _sharedApi;
 
         private readonly KucoinSocketClient _baseClient;
 
@@ -47,7 +47,7 @@ namespace Kucoin.Net.Clients.FuturesApi
         {
             _baseClient = baseClient;
 
-            _sharedApi = new KucoinSocketClientFuturesSharedApi(this);
+            _sharedApi = new(() => new KucoinSocketClientFuturesSharedApi(this));
 
             AddSystemSubscription(new KucoinWelcomeSubscription(_logger));
             RegisterPeriodicQuery(
@@ -68,8 +68,8 @@ namespace Kucoin.Net.Clients.FuturesApi
         protected override IMessageSerializer CreateSerializer() => new SystemTextJsonMessageSerializer(SerializerOptions.WithConverters(KucoinExchange._serializerContext));
         public override ISocketMessageHandler CreateMessageConverter(WebSocketMessageType messageType) => new KucoinSocketFuturesMessageHandler();
 
-        public IKucoinSocketClientFuturesApiShared SharedClient => _sharedApi;
-        public IKucoinSocketClientFuturesSharedApi SharedApi => _sharedApi;
+        public IKucoinSocketClientFuturesApiShared SharedClient => _sharedApi.Value;
+        public IKucoinSocketClientFuturesSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         protected override KucoinAuthenticationProvider CreateAuthenticationProvider(KucoinCredentials credentials)
