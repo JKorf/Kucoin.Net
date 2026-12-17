@@ -36,11 +36,84 @@ That test compiles the examples; it does not execute their exchange operations o
 
 ## Implementation conventions
 
+REST and WebSocket clients expose `SpotApi`, `FuturesApi`, `UnifiedApi`. Route REST methods to the matching topic (`Account`, `Earn`, `ExchangeData`, `HfTrading`, `Margin`, `SubAccount`, `Trading`) where available.
+
+- Use CRLF line endings.
+- Use `IEnumerable<T>` for collection inputs and arrays (`T[]`) for collection outputs and model properties. Preserve existing public signatures.
 - Use the matching client interface and a neighboring endpoint implementation as the starting point. Preserve endpoint metadata, serialization, signing, rate limits, and cancellation behavior.
 - Update public interfaces and XML documentation together with implementations. Add meaningful request/response or subscription coverage when behavior changes.
-- Keep Shared API adapters consistent with native endpoint behavior; verify capability support and trading modes against the implemented surface.
 - Preserve serialization compatibility and source-generated JSON metadata when changing models.
-- Keep changes compatible with every target in the library project; gate framework-specific APIs where required.
+- Keep changes compatible with every target in the library project. Gate framework-specific APIs where required.
+- Use `SharedApi` for new shared capabilities. Preserve `SharedClient` compatibility. Verify capability support, trading modes and parameter rules against each native implementation.
+- Register new wire types in [KucoinSourceGenerationContext](Kucoin.Net/Converters/KucoinSourceGenerationContext.cs).
+- Extend [RestRequestTests](Kucoin.Net.UnitTests/RestRequestTests.cs) and the matching [endpoint fixtures](Kucoin.Net.UnitTests/Endpoints/) when REST behavior changes.
+- Extend [SocketSubscriptionTests](Kucoin.Net.UnitTests/SocketSubscriptionTests.cs) and the matching [subscription fixtures](Kucoin.Net.UnitTests/Subscriptions/) for stream changes.
+
+## Naming
+
+Use these terms for new public C# names when they describe the same concept. Preserve Kucoin's exact field names and values in JSON mappings, requests, and XML documentation.
+
+| Kucoin term | Library term |
+| --- | --- |
+| Market or Instrument | Symbol |
+| Currency | Asset |
+| Amount or Size (when Size denotes a quantity) | Quantity |
+| Chain | Network |
+| Execution or Fill | Trade |
+| Commission | Fee |
+
+## Enums
+
+- Use an enum for a bounded set of strings or integers that represent categories or states.
+- Use `string` for open-ended network names in parameters and models. Preserve the exact spelling and casing because supported networks change frequently.
+- Annotate the enum with `[JsonConverter(typeof(EnumConverter<ENUMTYPE>))]`, replacing `ENUMTYPE` with the enum's name.
+- Map each member with `[Map("STRINGORINTVALUE")]`. Quote integer codes too, for example `[Map("1")]`.
+- Write each member's XML summary as `["<c>JSONVALUE</c>"] VALUEDESCRIPTION`. Use the exact mapped value, including casing.
+
+## Models
+
+- Use `int` or `long` for whole numbers. Choose the type that covers the field's maximum range.
+- Use `DateTime` for timestamps, including those encoded as integers.
+- Use `decimal` for any numeric field that can have a fractional part, even when the API sends it as a JSON string.
+- Use nullable annotations (`?`) for response properties that may be null, omitted, or empty. A count can usually be non-nullable because zero is a valid count. Use `decimal?` for `LastTradePrice` when no trade price is available, since zero would represent an actual price.
+- Use `ArrayConverter<T>` when a JSON array represents a single C# object. Map each position with `[ArrayProperty(index)]`, as in [KucoinKline.cs](Kucoin.Net/Objects/Models/Spot/KucoinKline.cs).
+- Write each property's XML summary as `["<c>JSONVALUE</c>"] VALUEDESCRIPTION`, using the JSON field name for `JSONVALUE`.
+
+## Endpoints
+
+Keep API-wide serialization defaults in [KucoinExchange](Kucoin.Net/KucoinExchange.cs). Build parameters with `new Parameters(KucoinExchange._parameterSerializationSettings)`. The defaults use decimals encoded as strings and booleans as strings.
+
+Pass typed values directly to `parameters.Add`. Override serialization when adding a field only if its wire format differs from the applicable defaults.
+
+Make optional API parameters nullable and default them to `null`. End every endpoint signature with `CancellationToken ct = default` and forward `ct` to the underlying call.
+
+Keep parameters in this order, skipping groups that do not apply.
+
+1. Symbol type or product category
+2. Symbol
+3. ID filters
+4. Other value filters
+5. Timestamp filters
+6. Limit, offset, and other pagination filters
+7. Cancellation token
+
+Use `/// <inheritdoc />` on the concrete method. Document the REST interface method with the following template. Include one `<param>` per parameter in signature order, using the C# parameter name in `name` and the exact API field name in `<c>`.
+
+```csharp
+/// <summary>
+/// ENDPOINT DESCRIPTION
+/// <para>
+/// Docs:<br />
+/// <a href="ENDPOINTDOCUMENTATIONURL" /><br />
+/// Endpoint:<br />
+/// ENDPOINTMETHOD ENDPOINTPATH<br />
+/// </para>
+/// </summary>
+/// <param name="type">["<c>JSONFIELDNAME</c>"] PARAMETERDESCRIPTION</param>
+/// <param name="ct">Cancellation token</param>
+```
+
+For WebSocket subscriptions, document the native stream pattern in the endpoint block. Document callback parameters, cancellation and the returned subscription for streams.
 
 ## AI documentation ownership
 
