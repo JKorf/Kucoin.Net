@@ -107,5 +107,25 @@ namespace Kucoin.Net.Objects.Models.Spot
         /// </summary>
         [JsonPropertyName("makerCoefficient")]
         public decimal? MakerCoefficient { get; set; }
+        /// <summary>
+        /// ["<c>sellLimit</c>"] Sell limit
+        /// </summary>
+        [JsonPropertyName("sellLimit")]
+        public decimal? SellLimit { get; set; }
+        /// <summary>
+        /// ["<c>buyLimit</c>"] Buy limit
+        /// </summary>
+        [JsonPropertyName("buyLimit")]
+        public decimal? BuyLimit { get; set; }
+        /// <summary>
+        /// ["<c>x</c>"] X param
+        /// </summary>
+        [JsonPropertyName("x")]
+        public decimal? X { get; set; }
+        /// <summary>
+        /// ["<c>y</c>"] Y param
+        /// </summary>
+        [JsonPropertyName("y")]
+        public decimal? Y { get; set; }
     }
 }
