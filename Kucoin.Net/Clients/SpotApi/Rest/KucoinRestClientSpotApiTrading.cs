@@ -329,7 +329,8 @@ namespace Kucoin.Net.Clients.SpotApi
         public async Task<HttpResult<KucoinCanceledOrders>> CancelOrderAsync(string orderId, CancellationToken ct = default)
         {
             orderId.ValidateNotNull(nameof(orderId));
-            var request = _definitions.GetOrCreate(HttpMethod.Delete, _baseClient.BaseAddress, $"api/v1/orders/{orderId}", KucoinExchange.RateLimiter.SpotRest, 3, true);
+            var request = _definitions.GetOrCreate(HttpMethod.Delete, _baseClient.BaseAddress, $"api/v1/orders/{orderId}",
+                KucoinExchange.RateLimiter.SpotRest, 3, true, cacheDefinition: false);
             var result = await _baseClient.SendAsync<KucoinCanceledOrders>(request, null, ct).ConfigureAwait(false);
             return result;
         }
@@ -462,7 +463,8 @@ namespace Kucoin.Net.Clients.SpotApi
         public async Task<HttpResult<KucoinOrder>> GetOrderAsync(string orderId, CancellationToken ct = default)
         {
             orderId.ValidateNotNull(nameof(orderId));
-            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, $"api/v1/orders/{orderId}", KucoinExchange.RateLimiter.SpotRest, 2, true);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, $"api/v1/orders/{orderId}",
+                KucoinExchange.RateLimiter.SpotRest, 2, true, cacheDefinition: false);
             return await _baseClient.SendAsync<KucoinOrder>(request, null, ct).ConfigureAwait(false);
         }
 

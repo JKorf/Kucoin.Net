@@ -244,7 +244,8 @@ namespace Kucoin.Net.Clients.FuturesApi
         /// <inheritdoc />
         public async Task<HttpResult<KucoinCanceledOrders>> CancelOrderAsync(string orderId, CancellationToken ct = default)
         {
-            var request = _definitions.GetOrCreate(HttpMethod.Delete, _baseClient.BaseAddress, "api/v1/orders/" + orderId, KucoinExchange.RateLimiter.FuturesRest, 1, true);
+            var request = _definitions.GetOrCreate(HttpMethod.Delete, _baseClient.BaseAddress, "api/v1/orders/" + orderId,
+                KucoinExchange.RateLimiter.FuturesRest, 1, true, cacheDefinition: false);
             return await _baseClient.SendAsync<KucoinCanceledOrders>(request, null, ct).ConfigureAwait(false);
         }
 
@@ -333,7 +334,8 @@ namespace Kucoin.Net.Clients.FuturesApi
         /// <inheritdoc />
         public async Task<HttpResult<KucoinFuturesOrder>> GetOrderAsync(string orderId, CancellationToken ct = default)
         {
-            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "api/v1/orders/" + orderId, KucoinExchange.RateLimiter.FuturesRest, 5, true);
+            var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "api/v1/orders/" + orderId, 
+                KucoinExchange.RateLimiter.FuturesRest, 5, true, cacheDefinition: false);
             return await _baseClient.SendAsync<KucoinFuturesOrder>(request, null, ct).ConfigureAwait(false);
         }
 
