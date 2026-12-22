@@ -71,6 +71,7 @@ namespace Kucoin.Net.Converters
     [JsonSerializable(typeof(KucoinResult<KucoinUaDepositAddress[]>))]
     [JsonSerializable(typeof(KucoinResult<KucoinUaInterestHistory>))]
     [JsonSerializable(typeof(KucoinResult<KucoinUaAccountLedger>))]
+    [JsonSerializable(typeof(KucoinResult<KucoinUaAccountLedgerEntry[]>))]
     [JsonSerializable(typeof(KucoinResult<KucoinUaFeeRates>))]
     [JsonSerializable(typeof(KucoinResult<KucoinUaAccountMode>))]
     [JsonSerializable(typeof(KucoinResult<KucoinUaTransferPermission[]>))]

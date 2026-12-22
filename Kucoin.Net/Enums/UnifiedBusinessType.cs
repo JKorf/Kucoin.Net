@@ -92,6 +92,21 @@ namespace Kucoin.Net.Enums
         /// ["<c>AUTO_EXCHANGE_USER</c>"] Auto exchange user
         /// </summary>
         [Map("AUTO_EXCHANGE_USER")]
-        AutoExchangeUser
+        AutoExchangeUser,
+        /// <summary>
+        /// ["<c>TRADE_FEE_RETURN</c>"] Futures trading fee refund
+        /// </summary>
+        [Map("TRADE_FEE_RETURN")]
+        TradeFeeReturn,
+        /// <summary>
+        /// ["<c>TRADE_FEE</c>"] Trading fee
+        /// </summary>
+        [Map("TRADE_FEE")]
+        TradeFee,
+        /// <summary>
+        /// ["<c>PNL</c>"] Profit and loss
+        /// </summary>
+        [Map("PNL")]
+        Pnl
     }
 }
