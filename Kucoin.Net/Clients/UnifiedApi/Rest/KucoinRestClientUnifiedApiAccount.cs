@@ -235,8 +235,15 @@ namespace Kucoin.Net.Clients.UnifiedApi
             parameters.Add("endAt", endTime);
             parameters.Add("pageSize", limit);
             var request = _definitions.GetOrCreate(HttpMethod.Get, _baseClient.BaseAddress, "/api/ua/v2/account/ledger", KucoinExchange.RateLimiter.ManagementRest, 2, true);
-            var result = await _baseClient.SendAsync<KucoinUaAccountLedger>(request, parameters, ct).ConfigureAwait(false);
-            return result;
+            if (accountType == UnifiedAccountType.Unified)
+                return await _baseClient.SendAsync<KucoinUaAccountLedger>(request, parameters, ct).ConfigureAwait(false);
+
+            // Classic accounts return an array of entries without a page wrapper.
+            var result = await _baseClient.SendAsync<KucoinUaAccountLedgerEntry[]>(request, parameters, ct).ConfigureAwait(false);
+            if (!result.Success)
+                return HttpResult.Fail<KucoinUaAccountLedger>(result);
+
+            return HttpResult.Ok(result, new KucoinUaAccountLedger { Items = result.Data });
         }
 
         #endregion
