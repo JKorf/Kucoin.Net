@@ -239,6 +239,11 @@ Kucoin.Net is developed with care, and efforts are made to address issues as the
 Kucoin.Net may include a default client reference on supported order requests. KuCoin may use this reference to provide compensation that supports ongoing development and maintenance. The reference serves as attribution at no additional cost to you.
 
 ## Release notes
+* Version 9.13.0 - 23 Dec 2026
+    * Added missing UnifiedBusinessType values
+    * Fixed GetAccountLedgerAsync deserialization for classic accounts 
+    * Fixed GetOrderAsync and CancelOrderAsync request definition caching
+
 * Version 9.12.0 - 17 Dec 2026
     * Updated CryptoExchange.Net to v13.9.0
     * Updated Shared API implementations to Lazy to reduce overhead when not used
