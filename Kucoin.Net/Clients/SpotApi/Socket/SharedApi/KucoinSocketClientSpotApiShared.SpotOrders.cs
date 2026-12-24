@@ -75,7 +75,7 @@ namespace Kucoin.Net.Clients.SpotApi
                 {
                     ClientOrderId = matchUpdate.ClientOrderid?.ToString(),
                     OrderQuantity = new SharedOrderQuantity(matchUpdate.OriginalQuantity == 0 ? null : matchUpdate.OriginalQuantity, matchUpdate.OriginalValue),
-                    QuantityFilled = new SharedOrderQuantity(matchUpdate.QuantityFilled, matchUpdate.OriginalValue - (matchUpdate.QuoteQuantityRemaining + matchUpdate.ValueCanceled)),
+                    QuantityFilled = new SharedOrderQuantity(matchUpdate.QuantityFilled, ParseQuoteQuantityFilled(matchUpdate)),
                     OrderPrice = matchUpdate.Price == 0 ? null : matchUpdate.Price,
                     UpdateTime = matchUpdate.Timestamp,
                     IsTriggerOrder = matchUpdate.OrderType == OrderType.Stop || matchUpdate.OrderType == OrderType.MarketStop || matchUpdate.OrderType == OrderType.LimitStop,
@@ -107,7 +107,7 @@ namespace Kucoin.Net.Clients.SpotApi
                 {
                     ClientOrderId = upd.ClientOrderid?.ToString(),
                     OrderQuantity = new SharedOrderQuantity(upd.OriginalQuantity == 0 ? null : upd.OriginalQuantity, upd.OriginalValue),
-                    QuantityFilled = new SharedOrderQuantity(upd.QuantityFilled, upd.OriginalValue - (upd.QuoteQuantityRemaining + upd.ValueCanceled)),
+                    QuantityFilled = new SharedOrderQuantity(upd.QuantityFilled, ParseQuoteQuantityFilled(upd)),
                     OrderPrice = upd.Price == 0 ? null : upd.Price,
                     UpdateTime = upd.Timestamp,
                     IsTriggerOrder = upd.OrderType == OrderType.Stop || upd.OrderType == OrderType.MarketStop || upd.OrderType == OrderType.LimitStop,
@@ -117,11 +117,17 @@ namespace Kucoin.Net.Clients.SpotApi
             throw new Exception("Unknown order update type");
         }
 
+        // Without the original funds the filled quote quantity can't be calculated
+        private static decimal? ParseQuoteQuantityFilled(KucoinStreamOrderUpdate update)
+            => update.OriginalValue == 0 ? null : update.OriginalValue - (update.QuoteQuantityRemaining + update.ValueCanceled);
+
         private SharedOrderStatus ParseOrderStatus(ExtendedOrderStatus? status, MatchUpdateType? updateType)
         {
             if (status == ExtendedOrderStatus.New || status == ExtendedOrderStatus.Open || updateType == MatchUpdateType.Open || updateType == MatchUpdateType.Received) return SharedOrderStatus.Open;
             if (updateType == MatchUpdateType.Canceled) return SharedOrderStatus.Canceled;
             if (updateType == MatchUpdateType.Filled) return SharedOrderStatus.Filled;
+            // The last match of an order is followed by a separate filled or canceled update
+            if (updateType == MatchUpdateType.Match) return SharedOrderStatus.Open;
             return SharedOrderStatus.Unknown;
         }
     }
