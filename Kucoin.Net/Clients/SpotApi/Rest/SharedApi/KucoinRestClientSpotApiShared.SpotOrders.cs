@@ -199,13 +199,32 @@ namespace Kucoin.Net.Clients.SpotApi
             }
             else
             {
-                if (request.Symbol == null)
-                    return HttpResult.Fail<SharedSpotOrder[]>(Exchange, ArgumentError.Missing("Symbol", "Symbol parameter is required for HfTrading account"));
+                HttpResult<KucoinHfOrderDetails[]> order;
+                if (request.Symbol != null)
+                {
+                    order = await _api.HfTrading.GetOpenOrdersAsync(request.Symbol.GetSymbol(FormatSymbol), ct).ConfigureAwait(false);
+                    if (!order.Success)
+                        return HttpResult.Fail<SharedSpotOrder[]>(order);
+                }
+                else
+                {
+                    // HF open orders can only be requested per symbol, so first request which symbols have open orders
+                    var symbols = await _api.HfTrading.GetSymbolsWithOpenOrdersAsync(ct).ConfigureAwait(false);
+                    if (!symbols.Success)
+                        return HttpResult.Fail<SharedSpotOrder[]>(symbols);
 
-                var symbol = request.Symbol.GetSymbol(FormatSymbol);
-                var order = await _api.HfTrading.GetOpenOrdersAsync(symbol).ConfigureAwait(false);
-                if (!order.Success)
-                    return HttpResult.Fail<SharedSpotOrder[]>(order);
+                    var orders = new List<KucoinHfOrderDetails>();
+                    foreach (var symbol in symbols.Data?.Symbols ?? [])
+                    {
+                        var symbolOrders = await _api.HfTrading.GetOpenOrdersAsync(symbol, ct).ConfigureAwait(false);
+                        if (!symbolOrders.Success)
+                            return HttpResult.Fail<SharedSpotOrder[]>(symbolOrders);
+
+                        orders.AddRange(symbolOrders.Data);
+                    }
+
+                    order = HttpResult.Ok(symbols, orders.ToArray());
+                }
 
                 return HttpResult.Ok(order, order.Data.Select(x => new SharedSpotOrder(
                     ExchangeSymbolCache.ParseSymbol(_topicId, _api.EnvironmentName, null, x.Symbol),
