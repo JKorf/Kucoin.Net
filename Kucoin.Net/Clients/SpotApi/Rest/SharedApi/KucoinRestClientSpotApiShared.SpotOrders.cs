@@ -367,7 +367,7 @@ namespace Kucoin.Net.Clients.SpotApi
             var hfAccount = ExchangeParameters.GetValue<bool?>(request.ExchangeParameters, Exchange, "HfTrading");
             if (hfAccount == false)
             {
-                var order = await _api.Trading.GetUserTradesAsync(orderId: request.OrderId, ct: ct).ConfigureAwait(false);
+                var order = await _api.Trading.GetUserTradesAsync(orderId: request.OrderId, pageSize: 500, ct: ct).ConfigureAwait(false);
                 if (!order.Success)
                     return HttpResult.Fail<SharedUserTrade[]>(order);
 
@@ -383,13 +383,13 @@ namespace Kucoin.Net.Clients.SpotApi
                 {
                     Fee = x.Fee,
                     FeeAsset = x.FeeAsset,
-                    Role = x.ForceTaker ? SharedRole.Taker : SharedRole.Taker
+                    Role = x.Liquidity == LiquidityType.Taker ? SharedRole.Taker : SharedRole.Maker
                 }).ToArray());
             }
             else
             {
                 var symbol = request.Symbol!.GetSymbol(FormatSymbol);
-                var order = await _api.HfTrading.GetUserTradesAsync(symbol, orderId: request.OrderId).ConfigureAwait(false);
+                var order = await _api.HfTrading.GetUserTradesAsync(symbol, orderId: request.OrderId, limit: 100, ct: ct).ConfigureAwait(false);
                 if (!order.Success)
                     return HttpResult.Fail<SharedUserTrade[]>(order);
 
@@ -405,7 +405,7 @@ namespace Kucoin.Net.Clients.SpotApi
                 {
                     Fee = x.Fee,
                     FeeAsset = x.FeeAsset,
-                    Role = x.ForceTaker ? SharedRole.Taker : SharedRole.Taker
+                    Role = x.Liquidity == LiquidityType.Taker ? SharedRole.Taker : SharedRole.Maker
                 }).ToArray());
             }
         }
@@ -468,7 +468,7 @@ namespace Kucoin.Net.Clients.SpotApi
                         {
                             Fee = x.Fee,
                             FeeAsset = x.FeeAsset,
-                            Role = x.ForceTaker ? SharedRole.Taker : SharedRole.Taker
+                            Role = x.Liquidity == LiquidityType.Taker ? SharedRole.Taker : SharedRole.Maker
                         }).ToArray(), nextPageRequest);
             }
             else
@@ -512,7 +512,7 @@ namespace Kucoin.Net.Clients.SpotApi
                         {
                             Fee = x.Fee,
                             FeeAsset = x.FeeAsset,
-                            Role = x.ForceTaker ? SharedRole.Taker : SharedRole.Taker
+                            Role = x.Liquidity == LiquidityType.Taker ? SharedRole.Taker : SharedRole.Maker
                         }).ToArray(), nextPageRequest);
             }
         }

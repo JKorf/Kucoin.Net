@@ -244,7 +244,7 @@ namespace Kucoin.Net.Clients.FuturesApi
             if (validationError != null)
                 return HttpResult.Fail<SharedUserTrade[]>(Exchange, validationError);
 
-            var orders = await _api.Trading.GetUserTradesAsync(orderId: request.OrderId, ct: ct).ConfigureAwait(false);
+            var orders = await _api.Trading.GetUserTradesAsync(orderId: request.OrderId, pageSize: 1000, ct: ct).ConfigureAwait(false);
             if (!orders.Success)
                 return HttpResult.Fail<SharedUserTrade[]>(orders);
 
