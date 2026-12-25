@@ -216,12 +216,12 @@ namespace Kucoin.Net.Objects.Models.Spot.Socket
         /// ["<c>high</c>"] High
         /// </summary>
         [JsonPropertyName("high")]
-        public decimal High { get; set; }
+        public decimal? High { get; set; }
         /// <summary>
         /// ["<c>low</c>"] Low
         /// </summary>
         [JsonPropertyName("low")]
-        public decimal Low { get; set; }
+        public decimal? Low { get; set; }
         /// <summary>
         /// ["<c>open</c>"] Open
         /// </summary>
@@ -231,11 +231,11 @@ namespace Kucoin.Net.Objects.Models.Spot.Socket
         /// ["<c>vol</c>"] Volume
         /// </summary>
         [JsonPropertyName("vol")]
-        public decimal Volume { get; set; }
+        public decimal? Volume { get; set; }
         /// <summary>
         /// ["<c>volValue</c>"] Volume value
         /// </summary>
         [JsonPropertyName("volValue")]
-        public decimal VolumeValue { get; set; }
+        public decimal? VolumeValue { get; set; }
     }
 }
