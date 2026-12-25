@@ -226,7 +226,7 @@ namespace Kucoin.Net.Clients.SpotApi
                     order = HttpResult.Ok(symbols, orders.ToArray());
                 }
 
-                return HttpResult.Ok(order, order.Data.Select(x => new SharedSpotOrder(
+                return HttpResult.Ok(order, order.Data!.Select(x => new SharedSpotOrder(
                     ExchangeSymbolCache.ParseSymbol(_topicId, _api.EnvironmentName, null, x.Symbol),
                     x.Symbol,
                     x.Id.ToString(),
