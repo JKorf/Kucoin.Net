@@ -77,6 +77,6 @@ namespace Kucoin.Net.Enums
         /// ["<c>1month</c>"] 1M
         /// </summary>
         [Map("1month")]
-        OneMonth = 60 * 60 * 24 * 31
+        OneMonth = 60 * 60 * 24 * 30
     }
 }
