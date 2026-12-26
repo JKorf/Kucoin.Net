@@ -203,8 +203,6 @@ namespace Kucoin.Net.Clients.SpotApi
                 if (request.Symbol != null)
                 {
                     order = await _api.HfTrading.GetOpenOrdersAsync(request.Symbol.GetSymbol(FormatSymbol), ct).ConfigureAwait(false);
-                    if (!order.Success)
-                        return HttpResult.Fail<SharedSpotOrder[]>(order);
                 }
                 else
                 {
@@ -226,7 +224,10 @@ namespace Kucoin.Net.Clients.SpotApi
                     order = HttpResult.Ok(symbols, orders.ToArray());
                 }
 
-                return HttpResult.Ok(order, order.Data!.Select(x => new SharedSpotOrder(
+                if (!order.Success)
+                    return HttpResult.Fail<SharedSpotOrder[]>(order);
+
+                return HttpResult.Ok(order, order.Data.Select(x => new SharedSpotOrder(
                     ExchangeSymbolCache.ParseSymbol(_topicId, _api.EnvironmentName, null, x.Symbol),
                     x.Symbol,
                     x.Id.ToString(),
