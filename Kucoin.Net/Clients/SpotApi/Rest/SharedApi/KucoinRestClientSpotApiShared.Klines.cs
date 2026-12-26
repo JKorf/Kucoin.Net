@@ -30,7 +30,8 @@ namespace Kucoin.Net.Clients.SpotApi
             if (validationError != null)
                 return HttpResult.Fail<SharedKline[]>(Exchange, validationError);
 
-            int limit = request.Limit ?? 100;
+            // KuCoin leaves out klines without trades, so a page is only the last one when it is empty
+            int limit = 1;
             var direction = DataDirection.Descending;
             var pageParams = Pagination.GetPaginationParameters(direction, limit, request.StartTime, request.EndTime ?? DateTime.UtcNow, pageRequest, false);
 

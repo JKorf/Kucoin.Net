@@ -30,12 +30,13 @@ namespace Kucoin.Net.Clients.UnifiedApi
             if (validationError != null)
                 return HttpResult.Fail<SharedKline[]>(Exchange, validationError);
 
-            int limit = request.Limit ?? 200;
+            var productType = GetProductType(request);
+            // KuCoin leaves out spot klines without trades, so a spot page is only the last one when it is empty
+            int limit = productType == ProductType.Spot ? 1 : request.Limit ?? 200;
             var direction = DataDirection.Descending;
             var pageParams = Pagination.GetPaginationParameters(direction, limit, request.StartTime, request.EndTime ?? DateTime.UtcNow, pageRequest, false);
 
             var symbol = request.Symbol!.GetSymbol(FormatSymbol);
-            var productType = GetProductType(request);
             var result = await _api.ExchangeData.GetKlinesAsync(
                 productType,
                 symbol,
@@ -48,8 +49,9 @@ namespace Kucoin.Net.Clients.UnifiedApi
             if (!result.Success)
                 return HttpResult.Fail<SharedKline[]>(result);
 
+            // The end time is rounded to seconds, and futures return the kline at that time as well
             var nextPageRequest = Pagination.GetNextPageRequest(
-                     () => Pagination.NextPageFromTime(pageParams, result.Data.Min(x => x.OpenTime).Add(TimeSpan.FromSeconds(-(int)interval))),
+                     () => Pagination.NextPageFromTime(pageParams, result.Data.Min(x => x.OpenTime).AddSeconds(-1)),
                      result.Data.Length,
                      result.Data.Select(x => x.OpenTime),
                      request.StartTime,
