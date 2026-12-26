@@ -170,7 +170,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
             var parameters = new Parameters(KucoinExchange._parameterSerializationSettings);
             parameters.Add("tradeType", productType);
             parameters.Add("symbol", symbol);
-            parameters.Add("type", type);
+            parameters.Add("klineType", type);
             parameters.Add("interval", interval);
             parameters.Add("startAt", startTime, DateTimeSerialization.SecondsString);
             parameters.Add("endAt", endTime, DateTimeSerialization.SecondsString);
