@@ -109,6 +109,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
             if (!result.Success)
                 return HttpResult.Fail<SharedFuturesKline[]>(result);
 
+            // The end time is rounded to seconds, and the kline at that time is returned as well
             var nextPageRequest = Pagination.GetNextPageRequest(
                      () => Pagination.NextPageFromTime(pageParams, result.Data.Min(x => x.OpenTime).AddSeconds(-1)),
                      result.Data.Length,

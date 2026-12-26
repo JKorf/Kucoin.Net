@@ -47,8 +47,8 @@ namespace Kucoin.Net.Clients.SpotApi
 
             var nextPageRequest = Pagination.GetNextPageRequest(
                      () => Pagination.NextPageFromTime(pageParams, result.Data.Min(x => x.OpenTime)),
-                     // KuCoin leaves out klines without trades, so only an empty page is the last one
-                     result.Data.Length == 0 ? 0 : limit,
+                     // Kucoin leaves out klines without trades, so a page with fewer klines isn't always the last one
+                     limit,
                      result.Data.Select(x => x.OpenTime),
                      request.StartTime,
                      request.EndTime ?? DateTime.UtcNow,
