@@ -117,9 +117,14 @@ namespace Kucoin.Net.Clients.SpotApi
             throw new Exception("Unknown order update type");
         }
 
-        // Without the original funds the filled quote quantity can't be calculated
-        private static decimal? ParseQuoteQuantityFilled(KucoinStreamOrderUpdate update)
-            => update.OriginalValue == 0 ? null : update.OriginalValue - (update.QuoteQuantityRemaining + update.ValueCanceled);
+        private decimal? ParseQuoteQuantityFilled(KucoinStreamOrderUpdate update)
+        {
+            // Without the original value the filled quote quantity can't be calculated
+            if (update.OriginalValue == 0)
+                return null;
+
+            return update.OriginalValue - (update.QuoteQuantityRemaining + update.ValueCanceled);
+        }
 
         private SharedOrderStatus ParseOrderStatus(ExtendedOrderStatus? status, MatchUpdateType? updateType)
         {
@@ -128,7 +133,7 @@ namespace Kucoin.Net.Clients.SpotApi
             if (updateType == MatchUpdateType.Filled) return SharedOrderStatus.Filled;
             // The last match of an order is followed by a separate filled or canceled update
             if (status == ExtendedOrderStatus.Match || updateType == MatchUpdateType.Match) return SharedOrderStatus.Open;
-            // KuCoin canceled the rest of a partially filled order
+            // Kucoin canceled the rest of a partially filled order
             if (status == ExtendedOrderStatus.Done && updateType == MatchUpdateType.Update) return SharedOrderStatus.Canceled;
             return SharedOrderStatus.Unknown;
         }
