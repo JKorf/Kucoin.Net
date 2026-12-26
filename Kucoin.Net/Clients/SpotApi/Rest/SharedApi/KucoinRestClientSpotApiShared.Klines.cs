@@ -24,7 +24,7 @@ namespace Kucoin.Net.Clients.SpotApi
         public GetKlinesOptions GetKlinesOptions { get; } = new GetKlinesOptions(_exchangeName, false, true, true, 100, false);
         public async Task<HttpResult<SharedKline[]>> GetKlinesAsync(GetKlinesRequest request, PageRequest? pageRequest, CancellationToken ct)
         {
-            var interval = (Enums.KlineInterval)request.Interval;
+            var interval = KucoinUtils.GetKlineInterval(request.Interval);
 
             var validationError = GetKlinesOptions.ValidateRequest(request, this);
             if (validationError != null)

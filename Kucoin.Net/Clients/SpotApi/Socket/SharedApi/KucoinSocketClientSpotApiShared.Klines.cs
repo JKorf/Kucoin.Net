@@ -24,7 +24,7 @@ namespace Kucoin.Net.Clients.SpotApi
         };
         public async Task<WebSocketResult<UpdateSubscription>> SubscribeToKlineUpdatesAsync(SubscribeKlineRequest request, Action<DataEvent<SharedKline>> handler, CancellationToken ct)
         {
-            var interval = (Enums.KlineInterval)request.Interval;
+            var interval = KucoinUtils.GetKlineInterval(request.Interval);
 
             var validationError = SubscribeKlineOptions.ValidateRequest(request, this);
             if (validationError != null)
