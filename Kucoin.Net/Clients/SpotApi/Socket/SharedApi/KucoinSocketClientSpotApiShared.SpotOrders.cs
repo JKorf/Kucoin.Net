@@ -128,6 +128,8 @@ namespace Kucoin.Net.Clients.SpotApi
             if (updateType == MatchUpdateType.Filled) return SharedOrderStatus.Filled;
             // The last match of an order is followed by a separate filled or canceled update
             if (status == ExtendedOrderStatus.Match || updateType == MatchUpdateType.Match) return SharedOrderStatus.Open;
+            // KuCoin canceled the rest of a partially filled order
+            if (status == ExtendedOrderStatus.Done && updateType == MatchUpdateType.Update) return SharedOrderStatus.Canceled;
             return SharedOrderStatus.Unknown;
         }
     }
