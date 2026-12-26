@@ -175,7 +175,9 @@ namespace Kucoin.Net.Clients.UnifiedApi
 
             var order = await _api.Trading.GetOpenOrdersAsync(
                 ProductType.Spot,
-                request.Symbol?.GetSymbol(FormatSymbol)).ConfigureAwait(false);
+                request.Symbol?.GetSymbol(FormatSymbol),
+                pageSize: 200,
+                ct: ct).ConfigureAwait(false);
             if (!order.Success)
                 return HttpResult.Fail<SharedSpotOrder[]>(order);
 
