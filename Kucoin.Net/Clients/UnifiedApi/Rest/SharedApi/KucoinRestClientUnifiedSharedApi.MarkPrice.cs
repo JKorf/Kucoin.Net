@@ -18,7 +18,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
         #region Get Mark Price
 
         async Task<IExchangeCallResult<SharedMarkPrice>> IGetMarkPrice.GetMarkPriceAsync(GetMarkPriceRequest request, CancellationToken ct)
-            => await ((IGetMarkPrice)this).GetMarkPriceAsync(request, ct).ConfigureAwait(false);
+            => await ((IGetMarkPriceRest)this).GetMarkPriceAsync(request, ct).ConfigureAwait(false);
 
         public GetMarkPriceOptions GetMarkPriceOptions { get; } = new GetMarkPriceOptions(_exchangeName, false);
         public async Task<HttpResult<SharedMarkPrice>> GetMarkPriceAsync(GetMarkPriceRequest request, CancellationToken ct)
@@ -51,7 +51,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
         #region Get All Mark Prices
 
         async Task<IExchangeCallResult<SharedMarkPrice[]>> IGetAllMarkPrices.GetAllMarkPricesAsync(GetAllMarkPricesRequest request, CancellationToken ct)
-            => await ((IGetAllMarkPrices)this).GetAllMarkPricesAsync(request, ct).ConfigureAwait(false);
+            => await ((IGetAllMarkPricesRest)this).GetAllMarkPricesAsync(request, ct).ConfigureAwait(false);
 
         public GetAllMarkPricesOptions GetAllMarkPricesOptions { get; } = new GetAllMarkPricesOptions(_exchangeName, false);
         public async Task<HttpResult<SharedMarkPrice[]>> GetAllMarkPricesAsync(GetAllMarkPricesRequest request, CancellationToken ct)
