@@ -127,8 +127,8 @@ namespace Kucoin.Net.Clients.FuturesApi
                 return HttpResult.Fail<SharedFuturesOrder[]>(Exchange, validationError);
 
             var symbol = request.Symbol?.GetSymbol(FormatSymbol);
-            var ordersTask = _api.Trading.GetOrdersAsync(symbol, OrderStatus.Active, ct: ct);
-            var stopOrdersTask = _api.Trading.GetUntriggeredStopOrdersAsync(symbol, ct: ct);
+            var ordersTask = _api.Trading.GetOrdersAsync(symbol, OrderStatus.Active, pageSize: 1000, ct: ct);
+            var stopOrdersTask = _api.Trading.GetUntriggeredStopOrdersAsync(symbol, pageSize: 1000, ct: ct);
             await Task.WhenAll(ordersTask, stopOrdersTask).ConfigureAwait(false);
             if (!ordersTask.Result.Success)
                 return HttpResult.Fail<SharedFuturesOrder[]>(ordersTask.Result);

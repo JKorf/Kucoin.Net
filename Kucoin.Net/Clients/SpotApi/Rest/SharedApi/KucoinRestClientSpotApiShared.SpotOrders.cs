@@ -171,7 +171,7 @@ namespace Kucoin.Net.Clients.SpotApi
             if (hfAccount == false)
             {
                 var symbol = request.Symbol?.GetSymbol(FormatSymbol);
-                var order = await _api.Trading.GetOrdersAsync(symbol: symbol, status: OrderStatus.Active).ConfigureAwait(false);
+                var order = await _api.Trading.GetOrdersAsync(symbol: symbol, status: OrderStatus.Active, pageSize: 500, ct: ct).ConfigureAwait(false);
                 if (!order.Success)
                     return HttpResult.Fail<SharedSpotOrder[]>(order);
 
