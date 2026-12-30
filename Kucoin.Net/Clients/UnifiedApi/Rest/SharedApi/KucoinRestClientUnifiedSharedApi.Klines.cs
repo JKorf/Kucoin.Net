@@ -48,9 +48,11 @@ namespace Kucoin.Net.Clients.UnifiedApi
             if (!result.Success)
                 return HttpResult.Fail<SharedKline[]>(result);
 
+            // The end time is rounded to seconds, and futures return the kline at that time as well
             var nextPageRequest = Pagination.GetNextPageRequest(
-                     () => Pagination.NextPageFromTime(pageParams, result.Data.Min(x => x.OpenTime).Add(TimeSpan.FromSeconds(-(int)interval))),
-                     result.Data.Length,
+                     () => Pagination.NextPageFromTime(pageParams, result.Data.Min(x => x.OpenTime).AddSeconds(-1)),
+                     // Kucoin leaves out spot klines without trades, so a spot page with fewer klines isn't always the last one
+                     productType == ProductType.Spot ? limit : result.Data.Length,
                      result.Data.Select(x => x.OpenTime),
                      request.StartTime,
                      request.EndTime ?? DateTime.UtcNow,
