@@ -285,7 +285,9 @@ namespace Kucoin.Net.Clients.UnifiedApi
             var order = await _api.Trading.GetUserTradesAsync(
                 ProductType.Futures,
                 symbol,
-                orderId: request.OrderId).ConfigureAwait(false);
+                orderId: request.OrderId,
+                pageSize: 200,
+                ct: ct).ConfigureAwait(false);
             if (!order.Success)
                 return HttpResult.Fail<SharedUserTrade[]>(order);
 
