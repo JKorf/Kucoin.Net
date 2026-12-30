@@ -18,7 +18,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
         #region Get Index Price
 
         async Task<IExchangeCallResult<SharedIndexPrice>> IGetIndexPrice.GetIndexPriceAsync(GetIndexPriceRequest request, CancellationToken ct)
-            => await ((IGetIndexPrice)this).GetIndexPriceAsync(request, ct).ConfigureAwait(false);
+            => await ((IGetIndexPriceRest)this).GetIndexPriceAsync(request, ct).ConfigureAwait(false);
 
         public GetIndexPriceOptions GetIndexPriceOptions { get; } = new GetIndexPriceOptions(_exchangeName, false);
         public async Task<HttpResult<SharedIndexPrice>> GetIndexPriceAsync(GetIndexPriceRequest request, CancellationToken ct)
@@ -51,7 +51,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
         #region Get All Index Prices
 
         async Task<IExchangeCallResult<SharedIndexPrice[]>> IGetAllIndexPrices.GetAllIndexPricesAsync(GetAllIndexPricesRequest request, CancellationToken ct)
-            => await ((IGetAllIndexPrices)this).GetAllIndexPricesAsync(request, ct).ConfigureAwait(false);
+            => await ((IGetAllIndexPricesRest)this).GetAllIndexPricesAsync(request, ct).ConfigureAwait(false);
 
         public GetAllIndexPricesOptions GetAllIndexPricesOptions { get; } = new GetAllIndexPricesOptions(_exchangeName, false);
         public async Task<HttpResult<SharedIndexPrice[]>> GetAllIndexPricesAsync(GetAllIndexPricesRequest request, CancellationToken ct)
