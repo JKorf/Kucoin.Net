@@ -85,7 +85,7 @@ namespace Kucoin.Net.Clients.UnifiedApi
 
         public async Task<HttpResult<SharedFuturesKline[]>> GetIndexPriceKlinesAsync(GetKlinesRequest request, PageRequest? pageRequest, CancellationToken ct)
         {
-            var interval = (KlineInterval)request.Interval;
+            var interval = KucoinUtils.GetKlineInterval(request.Interval);
 
             var validationError = GetIndexPriceKlinesOptions.ValidateRequest(request, this);
             if (validationError != null)

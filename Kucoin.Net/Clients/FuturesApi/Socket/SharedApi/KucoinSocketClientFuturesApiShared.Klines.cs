@@ -18,7 +18,7 @@ namespace Kucoin.Net.Clients.FuturesApi
         public SubscribeKlineOptions SubscribeKlineOptions { get; } = new SubscribeKlineOptions(_exchangeName, false);
         public async Task<WebSocketResult<UpdateSubscription>> SubscribeToKlineUpdatesAsync(SubscribeKlineRequest request, Action<DataEvent<SharedKline>> handler, CancellationToken ct)
         {
-            var interval = (Enums.KlineInterval)request.Interval;
+            var interval = KucoinUtils.GetKlineInterval(request.Interval);
 
             var validationError = SubscribeKlineOptions.ValidateRequest(request, this);
             if (validationError != null)
